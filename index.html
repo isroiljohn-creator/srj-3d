@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SRJ — qurilish kimyosi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+<style>
+:root{--bg:#F5F5F7;--card:#FFFFFF;--ink:#1D1D1F;--muted:#5F5F64;--line:#D2D2D7;--or:#B8480A;--or-btn:#C2410C;--dot:#E8620C;--navy:#13213F}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Onest,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+
+/* nav */
+header{position:sticky;top:0;z-index:30;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 max(16px,calc((100vw - 1080px)/2));background:rgba(245,245,247,.78);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.logo{font-weight:800;font-size:20px;letter-spacing:1.5px;color:var(--navy)}
+.logo span{color:var(--or)}
+nav{display:flex;gap:28px;font-size:13px;color:#424245}
+nav a:hover{color:var(--ink)}
+.cta-s{font-size:14px;font-weight:600;background:var(--ink);color:#fff;border-radius:999px;padding:0 16px;height:40px;display:inline-flex;align-items:center}
+.logo{display:inline-flex;align-items:center;height:44px}
+
+/* product tabs */
+.tabs{display:flex;justify-content:center;gap:6px;padding:22px 16px 0;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;font:500 14px Onest;color:var(--muted);padding:12px 16px;min-height:44px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:#E8E8ED;color:var(--ink)}
+
+/* hero */
+.hero{text-align:center;padding:40px 16px 0}
+.eyebrow{color:var(--or);font-weight:600;font-size:17px;margin:0}
+h1{font-size:clamp(44px,7vw,84px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:6px 0 10px}
+.lead{font-size:clamp(19px,2vw,26px);font-weight:500;color:var(--ink);margin:0 auto;max-width:720px;letter-spacing:-.01em}
+.stage{position:relative;height:min(54vh,600px);max-width:1200px;margin:0 auto}
+.stage canvas{cursor:grab}
+.seg{display:inline-flex;background:#E8E8ED;border-radius:999px;padding:4px;gap:2px;margin-top:4px}
+.seg button{border:0;background:transparent;font:500 14px Onest;color:#424245;padding:12px 18px;min-height:44px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,box-shadow .25s}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.meta{display:flex;justify-content:center;gap:34px;margin:30px 0 14px;color:var(--muted);font-size:14px}
+.meta b{display:block;color:var(--ink);font-size:21px;font-weight:700;margin-top:2px}
+.links{display:flex;justify-content:center;gap:22px;align-items:center;padding-bottom:80px}
+.btn{background:var(--or-btn);color:#fff;min-height:48px;display:inline-flex;align-items:center;font-weight:600;font-size:16px;border-radius:999px;padding:12px 24px;border:0;cursor:pointer}
+.more{color:var(--or);font-size:16px;font-weight:500;display:inline-flex;align-items:center;min-height:44px}
+.more::after{content:" ›"}
+
+/* labels on 3D */
+.v3d-card{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:14px;padding:10px 14px;max-width:220px;text-align:left;box-shadow:0 6px 24px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.04)}
+.v3d-card b{display:none}
+.v3d-card .v3d-t{margin:0 0 2px;font-size:14px;font-weight:700;color:var(--ink)}
+.v3d-card .v3d-x{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.v3d-dot{width:9px;height:9px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 4px rgba(232,98,12,.18)}
+.v3d-line{stroke:rgba(29,29,31,.35);stroke-width:1}
+
+/* sections */
+section{padding:100px 16px}
+.wrap{max-width:1080px;margin:0 auto}
+.h2{font-size:clamp(32px,4.6vw,56px);font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0 0 12px}
+.sub{font-size:19px;color:var(--muted);margin:0 0 44px;max-width:620px}
+.white{background:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.tile{grid-column:span 2;background:var(--bg);border-radius:24px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:transform .3s}
+.tile.big{grid-column:span 3}
+.tile img{width:100%;aspect-ratio:4/3.2;object-fit:cover;display:block}
+.tile .t{padding:20px 22px 24px}
+.tile small{color:var(--or);font-weight:600;font-size:12px;letter-spacing:.5px;text-transform:uppercase}
+.tile h3{margin:6px 0 4px;font-size:22px;letter-spacing:-.01em}
+.tile p{margin:0;color:var(--muted);font-size:14px}
+
+.list{border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.row span{transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+
+.row span{font-size:21px;font-weight:600;letter-spacing:-.01em}
+.row em{font-style:normal;color:var(--muted);font-size:15px;white-space:nowrap}
+.row em::after{content:" →";color:var(--or)}
+
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.trust div{background:#fff;border-radius:20px;padding:26px}
+.trust b{display:block;font-size:30px;font-weight:800;letter-spacing:-.02em}
+.trust span{color:var(--muted);font-size:14px}
+
+footer{padding:40px 16px 60px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.hint3d{font-size:14px;color:var(--muted);margin:0 0 10px}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;pointer-events:none;transition:opacity .5s}
+.legend{display:none;list-style:none;margin:18px auto 0;padding:0 16px;max-width:520px;text-align:left}
+.legend li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.legend i{flex:0 0 26px;height:26px;border-radius:50%;background:var(--dot);color:#fff;font:700 13px/26px Onest;text-align:center;font-style:normal}
+.legend b{display:block;font-size:15px;margin-bottom:2px}.legend span{color:var(--muted);font-size:14px;line-height:1.45}
+.v3d-dot{font-size:0}
+@media (hover:hover){.tile:hover{transform:translateY(-3px)}}
+@media (max-width:820px){
+  nav{display:none}
+  .v3d-card,.v3d-labels svg{display:none !important}
+  .v3d-dot{width:24px;height:24px;font:700 12px/24px Onest;color:#fff;text-align:center;box-shadow:0 0 0 4px rgba(232,98,12,.22),0 2px 8px rgba(0,0,0,.2)}
+  .legend.show{display:block}
+  .row{flex-direction:column;align-items:flex-start;gap:4px}.row em{white-space:normal}
+  .tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;padding:14px 16px 0;-webkit-overflow-scrolling:touch}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:0 0 auto;font-size:14px;padding:12px 14px}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:48px}
+  .hero{padding-top:22px}
+  .eyebrow{font-size:15px}
+  .lead{font-size:17px;padding:0 6px}
+  .stage{height:64vh;min-height:420px}
+  .stage canvas{touch-action:pan-y !important}
+  .v3d-card{max-width:128px;padding:6px 10px;border-radius:10px}
+  .v3d-card .v3d-t{font-size:12px;margin:0}.v3d-card .v3d-x{display:none}
+  .links{padding-bottom:56px}
+  section{padding:72px 16px}
+  .sub{font-size:17px;margin-bottom:28px}
+  .trust b{font-size:24px}.trust div{padding:18px}
+  .grid{grid-template-columns:1fr 1fr}.tile,.tile.big{grid-column:span 1}
+  .trust{grid-template-columns:1fr 1fr}
+  .stage{height:58vh}
+  .meta{gap:22px}
+  .row span{font-size:17px}
+}
+@media (max-width:480px){.grid{grid-template-columns:1fr}.seg button{padding:8px 11px;font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#top">SRJ<span>.</span></a>
+  <nav><a href="#line">Mahsulotlar</a><a href="#task">Qaysi ish uchun?</a><a href="#why">Nega SRJ</a></nav>
+  <a class="cta-s" href="https://instagram.com/srj_ultra_fix" target="_blank" rel="noopener">Bog‘lanish</a>
+</header>
+
+<main id="top">
+  <div class="tabs" id="tabs"></div>
+  <div class="hero">
+    <p class="eyebrow" id="kind"></p>
+    <h1 id="name"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="stage" id="stage"><div class="load" id="load">3D model yuklanmoqda…</div></div>
+    <p class="hint3d">Aylantiring va bosqichni tanlang</p>
+    <div class="seg" id="seg" role="group" aria-label="Ko‘rinish bosqichi"></div>
+    <ol class="legend" id="legend"></ol>
+    <div class="meta"><div>Hajmi<b id="vol"></b></div><div>Rangi<b id="col"></b></div><div>Qo‘llanilishi<b id="use1"></b></div></div>
+    <div class="links"><a class="btn" href="https://instagram.com/srj_ultra_fix" target="_blank" rel="noopener">Diler bo‘lish</a><a class="more" href="#task">Qaysi ishga mos</a></div>
+  </div>
+</main>
+
+<section class="white" id="line">
+  <div class="wrap">
+    <h2 class="h2">Butun liniya.</h2>
+    <p class="sub">Germetikdan gidroizolyatsiyagacha — har bir ish uchun o‘z mahsuloti.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="task">
+  <div class="wrap">
+    <h2 class="h2">Qaysi ish uchun?</h2>
+    <p class="sub">Ishni tanlang — mos mahsulot 3D’da ochiladi.</p>
+    <div class="list" id="list"></div>
+  </div>
+</section>
+
+<section class="white" id="why">
+  <div class="wrap">
+    <h2 class="h2">Qadoqda yozilgan — ishda isbotlangan.</h2>
+    <p class="sub">Etiketkalardagi asosiy ko‘rsatkichlar.</p>
+    <div class="trust">
+      <div><b>15 daq</b><span>S777 yuzasi quriydi</span></div>
+      <div><b>A+</b><span>Epoksid zatirka emissiya sinfi</span></div>
+      <div><b>24 oy</b><span>Gidroizolyatsiya yaroqlilik muddati</span></div>
+      <div><b>UV</b><span>Silikon va klej nurga chidamli</span></div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap"><span>© SRJ — qurilish kimyosi</span><a href="https://instagram.com/srj_ultra_fix" target="_blank" rel="noopener">Instagram: @srj_ultra_fix</a></div>
+</footer>
+
+<script type="module">
+import { createStage, Labels, ease } from './shared/vazira3d.js';
+import { SRJ } from './srj3d.js';
+
+const $ = (id) => document.getElementById(id);
+const stageEl = $('stage');
+const st = createStage(stageEl, { camPos: [0, 0.75, 7.1], target: [0, 0.32, 0], groundY: -1.13, shadow: 0.16, exposure: 1.0, key: 2.4, rim: 1.4, fill: 0.9, fillColor: 0xffffff, rimColor: 0xffffff, fitAspect: 0.55, zoom: false, maxDpr: matchMedia('(pointer: coarse)').matches ? 1.5 : 2, minDist: 4, maxDist: 10 });
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(pointer: coarse)').matches;
+let autoSpin = !calm;
+st.controls.autoRotate = !touch && autoSpin; st.controls.autoRotateSpeed = 0.7;
+st.renderer.domElement.addEventListener('pointerdown', () => { st.controls.autoRotate = false; autoSpin = false; });
+const home = st.camera.position.clone(); let aim = false;
+new IntersectionObserver(([e]) => (e.isIntersecting ? st.resume() : st.pause())).observe(stageEl);
+
+/* Phone: vertical swipe scrolls the page, horizontal swipe spins the product */
+let spin = 0, spinV = 0;
+if (touch) {
+  st.controls.enabled = false;
+  const cv = st.renderer.domElement; cv.style.touchAction = 'pan-y';
+  let last = null;
+  cv.addEventListener('pointerdown', (e) => { last = e.clientX; spinV = 0; });
+  cv.addEventListener('pointermove', (e) => { if (last === null) return; const dx = e.clientX - last; last = e.clientX; spinV = dx * 0.012; spin += spinV; });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => cv.addEventListener(t, () => (last = null)));
+}
+
+const LEAD = {
+  s94: 'Oyna, akvarium, hammom. Bitta germetik — hamma joyda.',
+  ultrafix: 'Plastik, g‘isht, shisha, beton. Mahkam ushlaydi.',
+  s777: 'Plintus va yoriqlar uchun. 15 daqiqada quriydi.',
+  epoxy: 'Plitka choklari uchun yaltiroq, hidsiz zatirka.',
+  gidro: 'Tom, basseyn, yerto‘la. Suv o‘tmaydi.',
+};
+const STEP0 = { s94: 'Yopiq', ultrafix: 'Yopiq', s777: 'Yopiq', epoxy: 'Yopiq', gidro: 'Yopiq' };
+const cache = {}; let cur = null, labels = null, enter = null;
+
+function ui() {
+  const d = cur.meta, P = cur.P;
+  $('kind').textContent = d.kind; $('name').textContent = d.name; $('lead').textContent = LEAD[d.key];
+  $('vol').textContent = d.volume; $('col').textContent = d.color; $('use1').textContent = d.uses[0] + (d.uses.length > 1 ? ` +${d.uses.length - 1}` : '');
+  $('seg').innerHTML = P.stages.map((s, i) => `<button data-i="${i}" class="${i === P.stage ? 'on' : ''}">${i === 0 ? STEP0[d.key] : s}</button>`).join('');
+  document.querySelectorAll('#seg button').forEach((b) => b.setAttribute('aria-pressed', b.classList.contains('on')));
+  const tabs = $('tabs');
+  tabs.querySelectorAll('button').forEach((b) => { const on = b.dataset.k === d.key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (on) tabs.scrollTo({ left: b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' }); });
+  const items = labels ? labels.items : [];
+  $('legend').innerHTML = items.map((it, i) => `<li><i>${i + 1}</i><div><b>${it.title}</b><span>${it.text || ''}</span></div></li>`).join('');
+  $('legend').classList.toggle('show', P.stage === 2);
+}
+
+async function goStage(i) {
+  const P = cur.P; if (P.busy || i === P.stage) return;
+  if (i === 0) { await P.reset(); return; }
+  while (P.stage < i) { await P.next(); }
+  if (i === 1 && P.stage === 2) { P.stage = 1; P.emit(); await P.animate({ cut: 0 }, 1.2); }
+}
+
+function select(key) {
+  if (cur?.meta.key === key) return;
+  if (cur) { st.remove(cur.P); labels?.el.remove(); }
+  const meta = SRJ.find((p) => p.key === key);
+  if (!cache[key]) {
+    const P = meta.build(); cache[key] = { P, meta, baseY: P.root.position.y };
+    P.on(() => { ui(); labels.show(P.stage === 2); if (P.stage > 0) { st.controls.autoRotate = false; autoSpin = false; aim = true; } });
+  }
+  cur = cache[key]; const P = cur.P;
+  P.tw.list = []; P.stage = 0; P.busy = false; P.setState({ unwrap: 0, cut: 0, explode: 0 });
+  st.add(P); autoSpin = !calm; st.controls.autoRotate = !touch && autoSpin; spin = 0; spinV = 0;
+  labels = new Labels(stageEl, st.camera, P.layers, { offset: 110, minGap: 110 });
+  enter = calm ? null : { t: 0 };
+  if (calm) cur.P.root.position.y = cur.baseY;
+  ui();
+}
+
+st.onFrame((dt) => {
+  if (enter && cur) {
+    enter.t = Math.min(1, enter.t + dt / 0.8); const e = ease.outQuint(enter.t);
+    cur.P.root.position.y = cur.baseY - (1 - e) * 0.6; cur.P.root.rotation.y = (1 - e) * -0.9;
+    if (enter.t >= 1) enter = null;
+  }
+  if (aim) {
+    // turn the product so the cut faces the viewer
+    if (touch) { const t = Math.round(spin / (Math.PI * 2)) * Math.PI * 2; spin += (t - spin) * 0.12; spinV = 0; if (Math.abs(t - spin) < 0.002) aim = false; }
+    else { st.camera.position.lerp(home, 0.1); if (st.camera.position.distanceTo(home) < 0.01) aim = false; }
+  }
+  if (touch && cur) {
+    if (autoSpin && cur.P.stage === 0) spin += dt * 0.35;
+    else if (!aim) { spinV *= 0.92; spin += spinV * 0.25; }
+    cur.P.root.rotation.y = enter ? cur.P.root.rotation.y : spin;
+  }
+  labels?.update();
+});
+st.onPick(() => (cur ? cur.P.pickables : []), () => cur.P.next());
+
+$('seg').onclick = (e) => { const b = e.target.closest('button'); if (b) goStage(+b.dataset.i); };
+$('tabs').innerHTML = SRJ.map((p) => `<button data-k="${p.key}">${p.name}</button>`).join('');
+$('tabs').onclick = (e) => { const b = e.target.closest('button'); if (b) select(b.dataset.k); };
+
+$('grid').innerHTML = SRJ.map((p, i) => `<a class="tile ${i < 2 ? 'big' : ''}" data-k="${p.key}" href="#top"><img src="img/${p.key}.jpg" alt="${p.name}" loading="lazy"><div class="t"><small>${p.kind}</small><h3>${p.name}</h3><p>${p.volume} · ${p.uses.slice(0, 3).join(', ')}</p></div></a>`).join('');
+$('grid').onclick = (e) => { const t = e.target.closest('.tile'); if (t) select(t.dataset.k); };
+
+const TASKS = [
+  ['Hammom va sanuzel choklari', 's94'], ['Oyna, rom va akvarium', 's94'],
+  ['Plastik, shisha, beton yopishtirish', 'ultrafix'], ['G‘isht va gips', 'ultrafix'],
+  ['Plintus, shift karnizi, eshik ramkasi', 's777'], ['Devordagi yoriqlar', 's777'],
+  ['Plitka choklari, issiq pol', 'epoxy'],
+  ['Tom, balkon, basseyn, yerto‘la', 'gidro'],
+];
+$('list').innerHTML = TASKS.map(([t, k]) => `<a class="row" data-k="${k}" href="#top"><span>${t}</span><em>${SRJ.find((p) => p.key === k).name}</em></a>`).join('');
+$('list').onclick = (e) => { const r = e.target.closest('.row'); if (r) select(r.dataset.k); };
+
+select('s94');
+setTimeout(() => ($('load').style.opacity = 0), 900);
+if (location.search.includes('debug')) window.__srj = { st, select, get cur() { return cur; }, get labels() { return labels; } };
+</script>
+</body>
+</html>
